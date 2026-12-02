@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Tiza</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="cursor">
+  <canvas id="ink"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div id="curtain" data-solid hidden>
+    <div id="curtainHandle"><span></span>Arrastra para revelar</div>
+  </div>
+
+  <div id="textEdit" contenteditable="true" spellcheck="false" hidden></div>
+
+  <div id="selector" data-solid hidden><div id="selRect"></div><div id="selHint">Arrastra para marcar la zona que verá la IA · Enter: toda la pantalla · Esc: cancelar</div></div>
+
+  <div id="widgets"></div>
+
+  <div id="toolbar" data-solid data-chrome></div>
+  <div id="popovers" data-chrome></div>
+  <div id="pager" data-solid data-chrome hidden></div>
+  <div id="toast" data-chrome></div>
+  <div id="flash"></div>
+
+  <script src="../node_modules/qrcode-generator/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

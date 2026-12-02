@@ -1,0 +1,217 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Shantell+Sans:wght@500;700&display=swap');
+#tiza-web{--tiza:#ffd166;--tinta:#1c1d21;--pizarra:#1f3f35;--papel:#ffffff;--rojo:#ff3b30;--gris:#545963;--lado:clamp(20px,5vw,72px);width:var(--tv,100vw);margin:0 0 0 calc(50% - var(--tv,100vw)/2);max-width:none;background:var(--papel);color:var(--tinta);font:400 18px/1.6 Andika,Verdana,sans-serif;overflow-x:clip;text-align:left}
+#tiza-web *{box-sizing:border-box}
+#tiza-web .tz-ancho{max-width:1180px;margin:0 auto;padding:0 var(--lado)}
+#tiza-web h1,#tiza-web h2,#tiza-web h3,#tiza-web p,#tiza-web ul,#tiza-web ol,#tiza-web dl,#tiza-web dd,#tiza-web figure{margin:0;padding:0}
+#tiza-web h1,#tiza-web h2{font-family:'Shantell Sans',Andika,sans-serif;font-weight:700;color:inherit;letter-spacing:-.02em;text-transform:none;text-wrap:balance}
+#tiza-web h1{font-size:clamp(44px,6.6vw,84px);line-height:.98}
+#tiza-web h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08}
+#tiza-web h3{font:700 19px/1.4 Andika,Verdana,sans-serif;color:inherit;letter-spacing:0;text-transform:none}
+#tiza-web a{color:inherit}
+#tiza-web a:focus-visible,#tiza-web button:focus-visible,#tiza-web summary:focus-visible{outline:3px solid #0a5fd0;outline-offset:3px}
+#tiza-web .tz-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+#tiza-web .tz-bajar{display:inline-block;background:var(--tinta);color:#fff;font:700 20px/1.2 Andika,Verdana,sans-serif;padding:18px 28px;border-radius:12px;text-decoration:none}
+#tiza-web a.tz-bajar:hover{background:#000}
+#tiza-web span.tz-bajar{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+#tiza-web .tz-botones{display:flex;flex-wrap:wrap;gap:12px}
+#tiza-web a.tz-otra{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+#tiza-web a.tz-otra:hover{background:var(--tinta);color:#fff}
+#tiza-web .tz-vias{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(32px,6vw,88px);margin-top:44px;padding-top:40px;border-top:2px solid var(--tinta)}
+#tiza-web .tz-vias h3{font-size:22px;margin-bottom:10px}
+#tiza-web .tz-vias ol{list-style:decimal;padding-left:24px}
+#tiza-web .tz-vias li{list-style:decimal;margin:0 0 10px;padding-left:4px}
+#tiza-web .tz-hero{background:var(--tiza);padding:clamp(28px,4vw,52px) 0 clamp(48px,6vw,88px)}
+#tiza-web .tz-marca{display:flex;align-items:center;gap:12px;font:700 24px/1 'Shantell Sans',sans-serif;margin-bottom:clamp(28px,4vw,52px)}
+#tiza-web .tz-marca img{width:44px;height:44px;display:block}
+#tiza-web .tz-entrada{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px clamp(28px,4vw,56px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+#tiza-web .tz-entrada p{font-size:20px;margin-bottom:22px}
+#tiza-web .tz-entrada small,#tiza-web .tz-pasos small{display:block;font-size:16px;margin-top:12px}
+#tiza-web .tz-marco{position:relative}
+#tiza-web .tz-demo{position:relative;aspect-ratio:16/9;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 10px var(--tinta)}
+#tiza-web .tz-mundo{position:absolute;inset:0;transform-origin:0 0;transition:transform .35s ease}
+#tiza-web .tz-mundo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tiza-web .tz-mundo canvas{position:absolute;inset:0;width:100%;height:100%}
+#tiza-web .tz-foco{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 120px at var(--x,50%) var(--y,50%),transparent 84%,rgba(6,7,10,.76) 100%)}
+#tiza-web [hidden]{display:none!important}
+#tiza-web button,#tiza-web .tz-bajar{text-transform:none;letter-spacing:0}
+#tiza-web figcaption{opacity:1}
+#tiza-web .tz-barra{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:44px 44px;gap:3px;padding:7px;background:rgba(23,25,30,.96);border-radius:14px;color:#eceef2}
+#tiza-web .tz-barra button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0;margin:0;min-width:0;min-height:0}
+#tiza-web .tz-barra button:hover{background:rgba(255,255,255,.12)}
+#tiza-web .tz-barra button[aria-pressed=true]{background:var(--tiza);color:var(--tinta)}
+#tiza-web .tz-barra .tz-color i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+#tiza-web .tz-barra .tz-color[aria-pressed=true]{background:transparent}
+#tiza-web .tz-barra .tz-color[aria-pressed=true] i{box-shadow:0 0 0 2px #17191e,0 0 0 5px var(--tiza)}
+#tiza-web .tz-pie{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:30px}
+#tiza-web .tz-pie p{max-width:62ch}
+#tiza-web .tz-sig{flex:none;border:2px solid var(--tinta);background:transparent;color:var(--tinta);font:700 17px/1.2 Andika,Verdana,sans-serif;padding:13px 20px;border-radius:12px;cursor:pointer}
+#tiza-web .tz-sig:hover{background:var(--tinta);color:#fff}
+#tiza-web .tz-sec{padding:clamp(64px,8vw,116px) 0}
+#tiza-web .tz-limpia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(32px,6vw,88px)}
+#tiza-web .tz-limpia dt{font-weight:700;font-size:21px}
+#tiza-web .tz-limpia dd{margin:4px 0 26px;color:var(--gris)}
+#tiza-web .tz-limpia dd:last-child{margin-bottom:0}
+#tiza-web .tz-util{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,60px);margin-top:44px}
+#tiza-web .tz-util ul{list-style:none;margin-top:14px}
+#tiza-web .tz-util li{display:flex;gap:14px;padding:9px 0;margin:0;list-style:none}
+#tiza-web .tz-util li::before{content:none}
+#tiza-web .tz-util .tz-ico{margin-top:4px}
+#tiza-web .tz-verde{background:var(--pizarra);color:#fff}
+#tiza-web .tz-verde .tz-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,88px);margin-bottom:44px;align-items:end}
+#tiza-web .tz-foto img{display:block;width:100%;height:auto;border-radius:10px}
+#tiza-web .tz-verde .tz-foto img{box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+#tiza-web .tz-foto figcaption{font-size:16px;margin-top:12px;color:var(--gris)}
+#tiza-web .tz-verde figcaption{color:#d5e2dc}
+#tiza-web .tz-ia{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px clamp(32px,5vw,68px);align-items:center}
+#tiza-web .tz-ia h3{margin-top:22px}
+#tiza-web .tz-ia .tz-nota{margin-top:26px;color:var(--gris);font-size:16px}
+#tiza-web .tz-instala{background:var(--tiza)}
+#tiza-web .tz-pasos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(32px,6vw,88px);align-items:start}
+#tiza-web .tz-pasos h2{margin-bottom:28px}
+#tiza-web .tz-pasos ol{list-style:none;counter-reset:p}
+#tiza-web .tz-pasos li{counter-increment:p;display:grid;grid-template-columns:46px 1fr;gap:18px;margin:0 0 22px;list-style:none}
+#tiza-web .tz-pasos li::before{content:counter(p);width:46px;height:46px;border-radius:50%;background:var(--rojo);color:#fff;font:700 23px/46px 'Shantell Sans',sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}
+#tiza-web .tz-dudas{max-width:820px}
+#tiza-web .tz-dudas h2{margin-bottom:26px}
+#tiza-web details{border-bottom:2px solid #e2e4e8;padding:18px 0}
+#tiza-web summary{font-weight:700;font-size:20px;cursor:pointer}
+#tiza-web details p{margin-top:10px;max-width:68ch;color:var(--gris)}
+#tiza-web .tz-autor{background:var(--tinta);color:#fff;padding:36px 0;font-size:17px}
+@media (max-width:860px){
+#tiza-web .tz-entrada,#tiza-web .tz-limpia,#tiza-web .tz-verde .tz-texto,#tiza-web .tz-ia,#tiza-web .tz-pasos,#tiza-web .tz-vias{grid-template-columns:minmax(0,1fr)}
+#tiza-web .tz-util{grid-template-columns:minmax(0,1fr);gap:30px}
+#tiza-web .tz-marco{display:flex;flex-direction:column;gap:22px}
+#tiza-web .tz-demo{box-shadow:0 0 0 6px var(--tinta)}
+#tiza-web .tz-barra{position:static;transform:none;grid-template-columns:repeat(6,minmax(0,1fr));justify-items:center}
+#tiza-web .tz-barra button{width:100%;max-width:52px}
+#tiza-web .tz-foco{background:radial-gradient(circle 60px at var(--x,50%) var(--y,50%),transparent 84%,rgba(6,7,10,.76) 100%)}
+}
+@media (prefers-reduced-motion:reduce){#tiza-web .tz-mundo{transition:none}}
+</style>
+<div id="tiza-web" lang="es">
+<section class="tz-hero"><div class="tz-ancho">
+<div class="tz-marca"><img src="https://cristiansepulvedai.com/wp-content/uploads/2026/12/tiza-icono.png" alt="" width="44" height="44">Tiza</div>
+<div class="tz-entrada">
+<h1>Raya la pantalla mientras explicas</h1>
+<div><p>Tiza es una aplicación gratuita que descargas a tu computador. Pone flechas, resaltador, zoom, foco y pizarra sobre cualquier programa. Tus estudiantes lo ven en Zoom, Meet o Teams cuando compartes la pantalla completa.</p><div class="tz-botones"><a class="tz-bajar" href="https://drive.google.com/file/d/1m16gRhGjt4VCK0AI48dAvvHnT7gFrbon/view?usp=drive_link">Descargar desde Drive</a><a class="tz-bajar tz-otra" href="https://github.com/csepulvedai/tiza/releases/latest">Descargar desde GitHub</a></div><small>Gratuita, para Windows. Pesa 141 MB y no necesita instalador.</small></div>
+</div>
+<div class="tz-marco">
+<div class="tz-demo" id="tz-demo">
+<div class="tz-mundo" id="tz-mundo"><div class="tz-lamina"><svg viewBox="0 0 1280 720" role="img" aria-label="Lámina: corte de las placas de Nazca y Sudamericana frente a Chile" font-family="Andika, Segoe UI, Verdana, sans-serif"><rect width="1280" height="720" fill="#ffffff"/><text x="160" y="84" font-size="44" font-weight="700" fill="#1c1d21">¿Por qué tiembla tanto en Chile?</text><path d="M0 400L0 720L1280 720L1280 400Z" fill="#f6c9a0"/><path d="M0 300L640 300L560 450L480 410L0 400Z" fill="#a9d8ee"/><path d="M560 450L640 300L820 270L900 190L960 235L1012 152L1028 152L1090 230L1180 260L1280 262L1280 500L650 500Z" fill="#b9c98a"/><path d="M640 300L820 270L900 190L960 235L1012 152L1028 152L1090 230L1180 260L1280 262" fill="none" stroke="#5f7436" stroke-width="5" stroke-linejoin="round"/><path d="M0 400L480 410L560 450L900 640L1042 720L890 720L850 700L540 515L470 480L0 470Z" fill="#7d8796"/><path d="M985 668C1000 600 1042 560 1020 500C1000 440 1036 380 1020 300L1020 156" fill="none" stroke="#e2571e" stroke-width="13" stroke-linecap="round"/><g font-size="26" fill="#1c1d21"><text x="160" y="360">Océano Pacífico</text><text x="160" y="446" fill="#ffffff">Placa de Nazca</text><text x="744" y="430">Placa Sudamericana</text><text x="1096" y="180">Volcán</text><text x="690" y="212">Los Andes</text><text x="160" y="620">Manto</text></g></svg></div><div class="tz-lamina" hidden><svg viewBox="0 0 1280 720" role="img" aria-label="Lámina: terremoto de Valdivia de 1960" font-family="Andika, Segoe UI, Verdana, sans-serif"><rect width="1280" height="720" fill="#ffffff"/><text x="160" y="84" font-size="44" font-weight="700" fill="#1c1d21">Valdivia, 22 de mayo de 1960</text><g font-size="33" fill="#1c1d21"><text x="160" y="190">El terremoto de mayor magnitud registrado con</text><text x="160" y="244">instrumentos ocurrió en el sur de Chile: alcanzó 9,5.</text><text x="160" y="298">El tsunami que generó cruzó el océano Pacífico</text><text x="160" y="352">y llegó hasta Hawái y Japón.</text></g><path d="M0 560C80 500 150 500 220 560S370 620 440 560S590 500 660 560S810 620 880 560S1030 500 1100 560S1230 610 1280 570L1280 720L0 720Z" fill="#a9d8ee"/><text x="160" y="460" font-size="30" fill="#1f5f8b">¿Cómo puede un terremoto en Chile afectar a Japón?</text></svg></div><canvas id="tz-lienzo" width="1920" height="1080"></canvas></div>
+<div class="tz-foco" id="tz-foco" hidden></div>
+</div>
+<div class="tz-barra" id="tz-barra" role="toolbar" aria-label="Herramientas de la demostración">
+<button type="button" data-h="cursor" aria-pressed="false" title="Cursor" aria-label="Cursor"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg></button>
+<button type="button" data-h="pen" aria-pressed="false" title="Lápiz" aria-label="Lápiz"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg></button>
+<button type="button" data-h="hl" aria-pressed="false" title="Resaltador" aria-label="Resaltador"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l6 6-8 8H6v-6z"/><path d="M4 21h16"/></svg></button>
+<button type="button" data-h="arrow" aria-pressed="false" title="Flecha" aria-label="Flecha"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/><path d="M10 5h9v9"/></svg></button>
+<button type="button" data-h="step" aria-pressed="false" title="Números de pasos" aria-label="Números de pasos"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 9.5l2-1.5v8"/></svg></button>
+<button type="button" data-h="spot" aria-pressed="false" title="Foco" aria-label="Foco"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></button>
+<button type="button" data-h="zoom" aria-pressed="false" title="Zoom" aria-label="Zoom"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg></button>
+<button type="button" data-h="clear" title="Borrar todo" aria-label="Borrar todo"><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+<button type="button" class="tz-color" data-c="#ff3b30" style="--c:#ff3b30" aria-pressed="true" title="Rojo" aria-label="Color rojo"><i></i></button>
+<button type="button" class="tz-color" data-c="#0a84ff" style="--c:#0a84ff" aria-pressed="false" title="Azul" aria-label="Color azul"><i></i></button>
+<button type="button" class="tz-color" data-c="#30d158" style="--c:#30d158" aria-pressed="false" title="Verde" aria-label="Color verde"><i></i></button>
+<button type="button" class="tz-color" data-c="#ffd60a" style="--c:#ffd60a" aria-pressed="false" title="Amarillo" aria-label="Color amarillo"><i></i></button>
+</div>
+</div>
+<div class="tz-pie"><p id="tz-aviso" aria-live="polite">Pruébala aquí: elige una herramienta y raya la lámina. Después cambia de lámina y mira qué pasa con tus anotaciones.</p><button type="button" class="tz-sig" id="tz-sig">Cambiar de lámina</button></div>
+</div></section>
+<section class="tz-sec"><div class="tz-ancho tz-limpia">
+<h2>Las anotaciones se borran solas</h2>
+<dl>
+<dt>Cuando cambia la pantalla</dt><dd>Pasas de diapositiva o bajas por una página, y Tiza limpia lo que habías rayado. Viene activado.</dd>
+<dt>A los pocos segundos</dt><dd>Rayas, explicas y el trazo se desvanece sin que toques nada.</dd>
+<dt>Solo cuando tú decidas</dt><dd>Todo queda en pantalla hasta que lo borres. El borrador puede quitar un trazo o limpiar todo con un clic.</dd>
+</dl>
+</div></section>
+<section class="tz-sec" style="padding-top:0"><div class="tz-ancho">
+<h2>Lo que tienes a mano en la barra</h2>
+<div class="tz-util">
+<div><h3>Para señalar</h3><ul><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg><span>Lápiz, resaltador, texto y formas</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/><path d="M10 5h9v9"/></svg><span>Flechas y números de pasos</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/></svg><span>Puntero láser</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.5 8l6 3-2.6.9-1 2.6z" fill="currentColor"/></svg><span>Halo que destaca el cursor</span></li></ul></div>
+<div><h3>Para dirigir la mirada</h3><ul><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg><span>Zoom y lupa, con anotaciones que quedan en su lugar</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg><span>Foco que oscurece el resto</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 9h16"/><rect x="4" y="13" width="16" height="7" rx="1" fill="currentColor"/></svg><span>Cortina para revelar de a poco</span></li></ul></div>
+<div><h3>Para la clase</h3><ul><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Temporizador y carteles</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg><span>Sorteo de estudiantes y grupos</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM20 17v3h-3"/></svg><span>Código QR para compartir un enlace</span></li><li><svg class="tz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Capturas de la clase reunidas en un PDF</span></li></ul></div>
+</div>
+</div></section>
+<section class="tz-sec tz-verde"><div class="tz-ancho">
+<div class="tz-texto"><h2>Una pizarra cuando la lámina no alcanza</h2><p>Blanca, negra, verde, cuadriculada o pautada, con todas las páginas que necesites. El temporizador, el sorteo y los demás paneles quedan encima.</p></div>
+<figure class="tz-foto"><img src="https://cristiansepulvedai.com/wp-content/uploads/2026/12/tiza-pizarra.jpg" alt="Pizarra verde de Tiza con un esquema de tres pasos, el temporizador y la formación de grupos" width="1280" height="720" loading="lazy"><figcaption>Interfaz de Tiza con nombres y contenidos de ejemplo.</figcaption></figure>
+</div></section>
+<section class="tz-sec"><div class="tz-ancho tz-ia">
+<figure class="tz-foto"><img src="https://cristiansepulvedai.com/wp-content/uploads/2026/12/tiza-preguntas.jpg" alt="Panel de Tiza con una pregunta de alternativas sobre la lámina de las placas tectónicas" width="1280" height="720" loading="lazy"><figcaption>Panel de preguntas con un ejemplo preparado para esta página.</figcaption></figure>
+<div><h2>Un asistente de IA, si lo quieres</h2>
+<h3>Preguntas desde la pantalla</h3><p>Marcas una zona y propone tres preguntas de alternativas.</p>
+<h3>Pasar en limpio lo escrito</h3><p>Convierte tu letra en texto, en el mismo lugar.</p>
+<h3>Apuntes en PDF</h3><p>Reúne las capturas con resumen, glosario y preguntas de repaso.</p>
+<p class="tz-nota">Es una función experimental: revisa siempre lo que propone. Usa tu propia clave de Gemini o Claude, que se guarda cifrada en tu computador, y el proveedor te cobra cada consulta. Sin clave, lo demás funciona igual.</p></div>
+</div></section>
+<section class="tz-sec tz-instala" id="tz-instalar"><div class="tz-ancho"><div class="tz-pasos">
+<div><h2>Cómo empezar</h2><div class="tz-botones"><a class="tz-bajar" href="https://drive.google.com/file/d/1m16gRhGjt4VCK0AI48dAvvHnT7gFrbon/view?usp=drive_link">Descargar desde Drive</a><a class="tz-bajar tz-otra" href="https://github.com/csepulvedai/tiza/releases/latest">Descargar desde GitHub</a></div><small>Aplicación gratuita. Versión 0.2.2 para Windows, 141 MB.</small></div>
+<ol>
+<li><div><h3>Descarga y descomprime</h3><p>Elige Drive o GitHub: el archivo es el mismo. Luego haz clic derecho en el zip, elige Extraer todo y guarda la carpeta completa, por ejemplo en Documentos.</p></div></li>
+<li><div><h3>Abre Tiza.exe</h3><p>La barra aparece a la izquierda de la pantalla. Con Ctrl+Alt+D empiezas a dibujar y vuelves al cursor.</p></div></li>
+<li><div><h3>Comparte la pantalla completa</h3><p>En Zoom, Meet o Teams elige la pantalla, no una ventana. Si compartes una ventana, las anotaciones no se ven.</p></div></li>
+</ol>
+</div><div class="tz-vias">
+<div><h3>Descargar desde Google Drive</h3><ol><li>Abre el <a href="https://drive.google.com/file/d/1m16gRhGjt4VCK0AI48dAvvHnT7gFrbon/view?usp=drive_link">archivo en Drive</a> y presiona Descargar.</li><li>Drive avisa que el archivo es muy grande para analizarlo en busca de virus. Si quieres continuar, confirma la descarga.</li></ol></div>
+<div><h3>Descargar desde GitHub</h3><ol><li>Abre la <a href="https://github.com/csepulvedai/tiza/releases/latest">última versión en GitHub</a>. No necesitas una cuenta.</li><li>Baja hasta Assets y haz clic en Tiza-0.2.2-windows.zip.</li><li>No descargues los archivos Source code: contienen solo el código y no abren la aplicación.</li></ol></div>
+</div></div></section>
+<section class="tz-sec"><div class="tz-ancho"><div class="tz-dudas">
+<h2>Antes de descargar</h2>
+<details><summary>¿Tiza es gratuita?</summary><p>Sí. La descargas y la usas en tu computador sin pagar ni crear una cuenta. Solo el asistente de IA, que es opcional, puede tener un costo: lo cobra el proveedor de la clave que tú conectes.</p></details>
+<details><summary>¿Funciona en Mac o en celular?</summary><p>No, por ahora solo en Windows. Está probada en Windows 11.</p></details>
+<details><summary>¿Windows puede mostrar un aviso?</summary><p>Sí, es posible la primera vez, porque Tiza no tiene un certificado de firma propio. En algunos equipos, Windows podría bloquearla. Si es un computador de tu institución, consulta antes con soporte.</p></details>
+<details><summary>¿Puedo ver o modificar el código?</summary><p>Sí. Tiza es de código abierto, con licencia GPL-3.0, y está en <a href="https://github.com/csepulvedai/tiza">GitHub</a>. Si distribuyes una versión modificada, debes compartir también su código con la misma licencia.</p></details>
+<details><summary>¿Se actualiza sola?</summary><p>No. Cuando haya una versión nueva, la descargas desde esta página y reemplazas la carpeta.</p></details>
+<details><summary>¿Qué pasa con mis datos?</summary><p>Tiza no tiene servidor propio. Las capturas y los PDF quedan en tu carpeta Imágenes. Si usas el asistente de IA, lo que seleccionas va al proveedor que elegiste: revisa que no aparezcan nombres, rostros ni notas de tus estudiantes.</p></details>
+<details><summary>¿Puedo hacer zoom sobre un video?</summary><p>Sí, aunque el zoom y la lupa trabajan con una imagen congelada de la pantalla: el video no se ve avanzar hasta que sales del zoom.</p></details>
+</div></div></section>
+<footer class="tz-autor"><div class="tz-ancho">Tiza fue creada por el profesor Cristian Sepúlveda-Irribarra. © 2026</div></footer>
+</div>
+<script>
+(function(){
+var d=document,$=function(i){return d.getElementById(i)},demo=$('tz-demo'),mundo=$('tz-mundo'),cv=$('tz-lienzo'),barra=$('tz-barra'),foco=$('tz-foco'),aviso=$('tz-aviso');
+if(!cv){return}
+function ancho(){$('tiza-web').style.setProperty('--tv',d.documentElement.clientWidth+'px')}ancho();addEventListener('resize',ancho);
+var g=cv.getContext('2d'),K=1.5,objs=[],act=null,color='#ff3b30',tool='cursor',zoom=false,lam=0,tocado=false;
+var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function pinta(o){
+g.save();g.globalAlpha=o.a===undefined?1:o.a;g.strokeStyle=g.fillStyle=o.c;g.lineCap=g.lineJoin='round';g.lineWidth=o.w;
+if(o.t==='step'){g.beginPath();g.arc(o.p[0][0],o.p[0][1],26,0,7);g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.fillStyle=o.c==='#ffd60a'?'#15171b':'#fff';g.font='700 30px Andika,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.n,o.p[0][0],o.p[0][1]+2)}
+else if(o.t==='arrow'){var a=o.p[0],b=o.p[o.p.length-1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),l=Math.hypot(b[0]-a[0],b[1]-a[1]),h=Math.min(l*.55,38),c=Math.cos(an),s=Math.sin(an);
+g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]-c*h*.82,b[1]-s*h*.82);g.stroke();g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(b[0]-c*h-s*h*.48,b[1]-s*h+c*h*.48);g.lineTo(b[0]-c*h+s*h*.48,b[1]-s*h-c*h*.48);g.closePath();g.fill()}
+else{if(o.t==='hl'){g.globalAlpha*=.4;g.lineCap='butt'}g.beginPath();o.p.forEach(function(q,i){if(i===0){g.moveTo(q[0],q[1]);g.lineTo(q[0]+.1,q[1])}else{g.lineTo(q[0],q[1])}});g.stroke()}
+g.restore()}
+function todo(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(K,0,0,K,0,0);objs.forEach(pinta);if(act){pinta(act)}}
+function elige(t){tool=t;barra.querySelectorAll('[data-h]').forEach(function(b){var h=b.dataset.h;if(h!=='clear'){b.setAttribute('aria-pressed',String(h==='zoom'?zoom:h===t))}});foco.hidden=t!=='spot';
+var dib=['pen','hl','arrow','step','spot'].indexOf(t)!==-1;cv.style.touchAction=dib?'none':'auto';cv.style.cursor=t==='cursor'?'default':'crosshair'}
+function desvanece(fin){if(objs.length===0){fin();return}if(quieto){objs=[];todo();fin();return}
+var t0=performance.now();(function f(t){var k=Math.max(0,1-Math.max(0,t-t0)/350);objs.forEach(function(o){o.a=k});todo();if(k===0){objs=[];todo();fin()}else{requestAnimationFrame(f)}})(t0)}
+function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1280,(e.clientY-r.top)/r.height*720]}
+function luz(e){var r=demo.getBoundingClientRect();foco.style.setProperty('--x',(e.clientX-r.left)+'px');foco.style.setProperty('--y',(e.clientY-r.top)+'px')}
+cv.addEventListener('pointerdown',function(e){tocado=true;luz(e);if(tool==='cursor'||tool==='spot'){return}e.preventDefault();cv.setPointerCapture(e.pointerId);
+act={t:tool,c:tool==='hl'?(color==='#ff3b30'?'#ffd60a':color):color,w:tool==='hl'?34:7,p:[pt(e)],n:1+objs.filter(function(o){return o.t==='step'}).length};
+if(tool==='step'){objs.push(act);act=null}todo()});
+cv.addEventListener('pointermove',function(e){luz(e);if(act){act.p.push(pt(e));todo()}});
+function suelta(){if(act){objs.push(act);act=null;todo()}}
+cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',suelta);
+barra.addEventListener('click',function(e){var b=e.target.closest('button');if(!b){return}tocado=true;
+if(b.dataset.c){color=b.dataset.c;barra.querySelectorAll('[data-c]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});return}
+var h=b.dataset.h;
+if(h==='clear'){objs=[];todo();return}
+if(h==='zoom'){zoom=!zoom;mundo.style.transform=zoom?'translate(-45%,-70%) scale(2)':'none';elige(tool);return}
+elige(h)});
+$('tz-sig').addEventListener('click',function(){tocado=true;var habia=objs.length!==0;lam=1-lam;mundo.querySelectorAll('.tz-lamina').forEach(function(x,i){x.hidden=i!==lam});
+desvanece(function(){aviso.textContent=habia?'Cambió la lámina y las anotaciones se borraron solas. Así funciona en tu clase.':'Raya esta lámina y vuelve a cambiar: las anotaciones se borran solas.'})});
+elige(matchMedia('(pointer:coarse)').matches?'cursor':'pen');
+var ov=[],i;for(i=0;i!==41;i++){ov.push([560+66*Math.cos(i/40*6.4-2),450+60*Math.sin(i/40*6.4-2)])}
+var guion=[{t:'arrow',c:'#ff3b30',w:8,p:[[350,438],[486,438]]},{t:'pen',c:'#ff3b30',w:7,p:ov}];
+function escena(n){if(tocado||n===guion.length){return}var o=guion[n],full=o.p,v={t:o.t,c:o.c,w:o.w,p:[full[0]]};objs.push(v);
+if(quieto){v.p=full;todo();escena(n+1);return}
+var t0=performance.now();(function f(t){var k=Math.min(1,Math.max(0,t-t0)/650);
+v.p=o.t==='arrow'?[full[0],[full[0][0]+(full[1][0]-full[0][0])*k,full[0][1]+(full[1][1]-full[0][1])*k]]:full.slice(0,Math.max(1,Math.round(full.length*k)));
+todo();if(k===1){escena(n+1)}else if(objs.indexOf(v)!==-1){requestAnimationFrame(f)}})(t0)}
+var ojo=new IntersectionObserver(function(v){if(v[0].isIntersecting){ojo.disconnect();setTimeout(function(){escena(0)},400)}},{threshold:.6});ojo.observe(demo);
+})();
+</script>

@@ -1,0 +1,27 @@
+{
+  "name": "tiza",
+  "productName": "Tiza",
+  "version": "0.2.2",
+  "description": "Anotación en pantalla para clases en línea: flechas, resaltador, zoom, foco, pizarra y herramientas de aula.",
+  "main": "main.js",
+  "private": true,
+  "author": "Cristian Sepúlveda-Irribarra",
+  "scripts": {
+    "start": "electron .",
+    "prueba": "electron . --selftest",
+    "icono": "electron scripts/make-icon.js",
+    "empaquetar": "node scripts/empaquetar.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  },
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/csepulvedai/tiza.git"
+  }
+}
