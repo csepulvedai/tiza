@@ -116,7 +116,7 @@ module.exports = async function selftest({ win, grabDisplay, shortcutState, ia }
     await key('C'); await drag(700, 200, 980, 360, ['alt']);
     await key('O'); await drag(700, 400, 980, 540);
     await key('R'); await drag(300, 340, 640, 340);
-    await key('N'); await click(1060, 240); await click(1060, 320);
+    await key('N'); await click(240, 600); await click(240, 660);
     st = await state();
     check('Atajos de teclado y figuras', st.n === 7 && st.tipos.join() === 'pen,arrow,rect,ellipse,hl,step,step', st.tipos.join());
     await key('T'); await click(300, 150); await wait(150);
@@ -129,7 +129,7 @@ module.exports = async function selftest({ win, grabDisplay, shortcutState, ia }
     check('Deshacer quita el último objeto', (await state()).n === st.n - 1);
     await key('Y', ['control']);
     check('Rehacer lo devuelve', (await state()).n === st.n);
-    await key('B'); await drag(1040, 300, 1080, 340);
+    await key('B'); await drag(220, 640, 260, 680);
     check('El borrador elimina lo que toca', (await state()).n === st.n - 1);
     await js(`__tiza.openPop('style', document.querySelector('[data-act="style"]'))`);
     await wait(200); await shot('1-anotaciones.png');
