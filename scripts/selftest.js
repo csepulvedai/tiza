@@ -227,6 +227,7 @@ module.exports = async function selftest({ win, grabDisplay, shortcutState, ia }
     await js(`__tiza.closePops(); __tiza.setTool('cursor')`);
 
     // 6c. Asistente de IA contra un servidor simulado (sin clave real ni internet).
+    if (ia) {
     const mock = await startMock();
     ia.setBases({ gemini: mock.url, claude: mock.url });
     const aiop = (name, data) => js(`window.tiza.ai(${JSON.stringify(name)}, ${JSON.stringify(data || {})})`);
@@ -284,9 +285,13 @@ module.exports = async function selftest({ win, grabDisplay, shortcutState, ia }
     check('IA: olvidar la clave la elimina del computador', res.ok && !res.data.ready && Object.keys(JSON.parse(fs.readFileSync(ia.confFile(), 'utf8')).keys).length === 0);
     await js(`__tiza.aiRefresh().then(() => document.querySelectorAll('.widget [data-close]').forEach(b => b.click()))`);
     mock.close();
+    } else {
+      check('Edición para la tienda: no aparece el botón de IA', await js(`!document.querySelector('[data-act="ai"]')`));
+    }
 
     await js(`__tiza.openWidget('help')`); await wait(400);
     const acerca = await js(`(document.querySelector('.help .autor') || {}).textContent || ''`);
+    check('La ayuda menciona la IA solo si la edición la trae', /Asistente de IA/.test(await js(`document.querySelector('.help').textContent`)) === !!ia);
     check('La ayuda muestra la autoría', /Cristian Sepúlveda-Irribarra/.test(acerca), acerca);
     await js(`document.querySelectorAll('.widget [data-close]').forEach(b => b.click())`);
 

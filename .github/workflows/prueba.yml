@@ -1,0 +1,72 @@
+name: Prueba en Windows
+# Corre la prueba automática en las dos ediciones y abre la de la tienda instalada como paquete.
+on:
+  push:
+    branches: [main, tienda]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Prueba automática (dos ediciones)
+        run: |
+          $mal = $false
+          New-Item -ItemType Directory resultados | Out-Null
+          foreach ($ed in 'normal', 'tienda') {
+            $a = @('.', '--selftest'); if ($ed -eq 'tienda') { $a += '--tienda' }
+            $p = Start-Process node_modules/electron/dist/electron.exe -ArgumentList $a -PassThru
+            if (-not $p.WaitForExit(180000)) { $p.Kill(); Write-Host "${ed}: tiempo agotado"; $mal = $true }
+            if (-not (Test-Path prueba/informe.json)) { Write-Host "${ed}: sin informe"; $mal = $true; continue }
+            $j = Get-Content prueba/informe.json -Raw | ConvertFrom-Json
+            Write-Host "${ed}: $($j.aprobadas) de $($j.total). $($j.fallo)"
+            $j.fallidas | ForEach-Object { Write-Host "  FALLA: $($_.nombre) | $($_.detalle)" }
+            $j.errores | ForEach-Object { Write-Host "  consola: $_" }
+            if ($j.fallo -or $j.fallidas.Count -or -not $j.total) { $mal = $true }
+            Move-Item prueba "resultados/$ed"
+          }
+          if ($mal) { exit 1 }
+      - name: Armar el paquete MSIX
+        if: always()
+        run: |
+          $env:SDK_BUILDTOOLS = (Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/*/x64/makeappx.exe" | Sort-Object FullName | Select-Object -Last 1).DirectoryName
+          npm run tienda
+          exit $LASTEXITCODE
+      - name: Instalar y abrir la edición de la tienda
+        if: always()
+        run: |
+          # Solo en esta máquina desechable: registra el paquete sin firma en modo de desarrollo.
+          reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v AllowDevelopmentWithoutDevLicense /d 1 | Out-Null
+          Add-AppxPackage -Register (Resolve-Path para-tienda/contenido/AppxManifest.xml) -ErrorAction Stop
+          $pk = Get-AppxPackage *Tiza*
+          Write-Host "Registrado: $($pk.PackageFullName) estado $($pk.Status)"
+          Start-Process "shell:AppsFolder\$($pk.PackageFamilyName)!Tiza"
+          Start-Sleep 12
+          New-Item -ItemType Directory resultados -Force | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $r = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $b = [Drawing.Bitmap]::new($r.Width, $r.Height)
+          [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size)
+          $b.Save("$PWD/resultados/paquete-abierto.png")
+          $n = @(Get-Process Tiza -ErrorAction SilentlyContinue).Count
+          $datos = Get-ChildItem "$env:LOCALAPPDATA/Packages/$($pk.PackageFamilyName)" -Recurse -Filter ajustes.json -ErrorAction SilentlyContinue
+          Write-Host "Procesos de Tiza: $n. Ajustes: $($datos.FullName)"
+          if (-not $n) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados
+          path: resultados
+          retention-days: 7

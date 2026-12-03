@@ -10,7 +10,11 @@ const {
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const ia = require('./ia');
+
+// La edición para Microsoft Store va sin asistente de IA (campo "edicion" de package.json
+// en el paquete, o --tienda al probarla desde el código).
+const TIENDA = require('./package.json').edicion === 'tienda' || process.argv.includes('--tienda');
+const ia = TIENDA ? null : require('./ia');
 
 const SELFTEST = process.argv.includes('--selftest');
 // La prueba automática usa un perfil aparte para no tocar los ajustes reales.
@@ -265,7 +269,7 @@ ipcMain.handle('capture-save', async () => {
   return { file, count: session.captures.length };
 });
 ipcMain.handle('export-pdf', () => exportPdf());
-ia.init({
+if (ia) ia.init({
   captures: () => session.captures,
   jpegOf: (file, maxWidth) => {
     const img = nativeImage.createFromPath(file);
@@ -278,6 +282,7 @@ ipcMain.handle('load-settings', () => loadSettings());
 ipcMain.on('save-settings', (_e, data) => saveSettings(data));
 ipcMain.handle('info', () => ({
   version: app.getVersion(),
+  ia: !!ia,
   shortcuts: shortcutState,
   captures: session.captures.length,
   displays: screen.getAllDisplays().length,

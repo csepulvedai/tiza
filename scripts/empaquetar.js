@@ -4,9 +4,11 @@
  * Uso: npm run empaquetar
  *
  * Se usa el ejecutable original de Electron, sin modificarlo (solo cambia el
- * nombre del archivo). Así conserva la reputación que Windows ya le reconoce y
- * no lo bloquean el Control de aplicaciones inteligente ni SmartScreen, cosa que
- * sí ocurre con los instaladores sin firma digital.
+ * nombre del archivo). No tiene firma digital, así que el Control inteligente de
+ * aplicaciones de Windows puede bloquearlo igual.
+ *
+ * Con --tienda arma solo la carpeta de la edición para Microsoft Store (sin
+ * asistente de IA) en para-tienda/contenido/app. La usa scripts/tienda.js.
  */
 const fs = require('fs');
 const path = require('path');
@@ -15,8 +17,12 @@ const { execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const pkg = require(path.join(root, 'package.json'));
 const src = path.join(root, 'node_modules', 'electron', 'dist');
-const outRoot = path.join(root, 'para-compartir');
-const out = path.join(outRoot, 'Tiza');
+const TIENDA = process.argv.includes('--tienda');
+const outRoot = path.join(root, TIENDA ? 'para-tienda' : 'para-compartir');
+const out = TIENDA ? path.join(outRoot, 'contenido', 'app') : path.join(outRoot, 'Tiza');
+const SIN_IA = new Set(TIENDA ? ['ia.js', '@anthropic-ai/sdk'] : []);
+const dependencies = Object.fromEntries(Object.entries(pkg.dependencies || {}).filter(([n]) => !SIN_IA.has(n)));
+const version = TIENDA ? require(path.join(root, 'tienda', 'identidad.json')).version : pkg.version;
 const KEEP_LOCALES = new Set(['es.pak', 'es-419.pak', 'en-US.pak']);
 
 if (!fs.existsSync(path.join(src, 'electron.exe'))) throw new Error('Falta Electron: ejecuta "npm install" primero.');
@@ -37,9 +43,9 @@ fs.copyFileSync(path.join(root, 'LICENSE'), path.join(out, 'LICENCIA-Tiza.txt'))
 
 const app = path.join(out, 'resources', 'app');
 fs.mkdirSync(app, { recursive: true });
-for (const item of ['main.js', 'preload.js', 'ia.js', 'renderer', 'assets']) fs.cpSync(path.join(root, item), path.join(app, item), { recursive: true });
+for (const item of ['main.js', 'preload.js', 'ia.js', 'renderer', 'assets'].filter((x) => !SIN_IA.has(x))) fs.cpSync(path.join(root, item), path.join(app, item), { recursive: true });
 // Se copian las dependencias de la aplicación y, de forma recursiva, las que ellas necesitan.
-const pending = Object.keys(pkg.dependencies || {});
+const pending = Object.keys(dependencies);
 const copied = new Set();
 while (pending.length) {
   const name = pending.pop();
@@ -56,8 +62,14 @@ while (pending.length) {
   pending.push(...Object.keys(dep.dependencies || {}));
 }
 fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({
-  name: pkg.name, productName: pkg.productName, version: pkg.version, description: pkg.description, main: pkg.main, author: pkg.author, license: pkg.license, dependencies: pkg.dependencies,
+  name: pkg.name, productName: pkg.productName, version, description: pkg.description, main: pkg.main, author: pkg.author, license: pkg.license, dependencies,
+  ...(TIENDA ? { edicion: 'tienda' } : {}),
 }, null, 2));
+
+if (TIENDA) {
+  console.log('Edición para la tienda lista:', out);
+  process.exit(0);
+}
 
 fs.writeFileSync(path.join(out, 'LEEME.txt'), [
   `Tiza ${pkg.version} - anotación en pantalla para clases en línea`,

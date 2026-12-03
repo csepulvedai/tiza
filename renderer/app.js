@@ -627,7 +627,7 @@
   ];
   function buildToolbar() {
     toolbar.innerHTML = `<div class="tb-head"><i class="dot"></i><span>Tiza</span><button data-act="menu" title="Más opciones">${ico('dots')}</button><button data-act="mini" title="Contraer o expandir">${ico('min')}</button></div>
-      <div class="tb-grid">${TB.map((b) => b === '-' ? '<i class="tb-sep"></i>'
+      <div class="tb-grid">${TB.filter((b) => b[0] !== 'ai' || AI.on).map((b) => b === '-' ? '<i class="tb-sep"></i>'
         : `<button class="tb-btn${b[0] === 'style' ? ' swatch-btn' : ''}" data-act="${b[0]}" data-tip="${b[2]}">${b[1] ? ico(b[1]) : '<i></i>'}</button>`).join('')}</div>`;
   }
   function refreshToolbar() {
@@ -957,7 +957,7 @@
       const info = await api.info();
       shell('help', `Tiza ${info.version} · atajos y ayuda`, `<div class="w-body"><h5>Desde cualquier programa</h5><div class="keys">${info.shortcuts.map((s) => `<span class="${s.ok ? '' : 'bad'}">${s.label}${s.ok ? '' : ' (ocupado por otro programa)'}</span><kbd>${s.accel}</kbd>`).join('')}</div>
         <h5>Mientras dibujas</h5><div class="keys"><span>Lápiz, resaltador, flecha, texto, números</span><kbd>P R F T N</kbd><span>Línea, cuadro, óvalo, encuadre</span><kbd>L C O E</kbd><span>Borrador, láser, cursor</span><kbd>B X V</kbd><span>Colores</span><kbd>1 … 8</kbd><span>Línea recta o figura regular</span><kbd>Mayús</kbd><span>Figura con relleno</span><kbd>Alt</kbd><span>Zoom, lupa y foco: tamaño</span><kbd>Rueda</kbd><span>Salir del modo actual</span><kbd>Esc</kbd></div>
-        <p><b>Asistente de IA (opcional).</b> Con tu propia clave de Gemini o Claude, el botón de la estrella propone preguntas a partir de lo que muestras, pasa en limpio lo escrito a mano y arma apuntes con resumen y glosario.</p>
+        ${!AI.on ? '' : `<p><b>Asistente de IA (opcional).</b> Con tu propia clave de Gemini o Claude, el botón de la estrella propone preguntas a partir de lo que muestras, pasa en limpio lo escrito a mano y arma apuntes con resumen y glosario.</p>`}
         <p><b>Las anotaciones se borran solas.</b> En el botón de color eliges cómo: cuando cambia la pantalla (pasas de diapositiva o haces scroll), a los pocos segundos, o solo cuando tú decidas. Con Ctrl+Z recuperas lo borrado.</p>
         <p>Para que tus estudiantes vean las anotaciones, comparte la <b>pantalla completa</b> en Zoom, Meet o Teams (no una ventana sola).</p>
         <p class="autor"><b>Tiza</b> fue creada por el profesor <b>Cristian Sepúlveda-Irribarra</b>.<br>© 2026 Cristian Sepúlveda-Irribarra.</p></div>`);
@@ -969,7 +969,7 @@
   }
 
   /* ---------- asistente de IA ---------- */
-  const AI = { st: null };
+  const AI = { st: null, on: true }; // on: false en la edición para Microsoft Store
   async function ai(op, data) { const res = await api.ai(op, data); if (!res.ok) throw new Error(res.error); return res.data; }
   async function aiRefresh() { try { AI.st = await ai('status'); } catch { AI.st = null; } }
   function aiReady() { return !!(AI.st && AI.st.ready); }
@@ -1176,7 +1176,8 @@
     S.extra = st || {};
     for (const k of ['color', 'size', 'clean', 'fadeSecs', 'eraseAll', 'boardStyle', 'names', 'noRepeat', 'tbPos', 'tbMini', 'lastDraw']) if (st && st[k] !== undefined) S[k] = st[k];
     if (!BOARDS[S.boardStyle]) S.boardStyle = 'white';
-    await aiRefresh();
+    AI.on = (await api.info()).ia !== false;
+    if (AI.on) await aiRefresh();
     buildToolbar(); refreshToolbar(); refreshPager(); refreshCurtain();
     resize();
     makeDraggable($('.tb-head', toolbar), toolbar, (r) => { S.tbPos = { x: r.left, y: r.top }; placeToolbar(); save(); });

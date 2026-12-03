@@ -10,7 +10,8 @@
     "start": "electron .",
     "prueba": "electron . --selftest",
     "icono": "electron scripts/make-icon.js",
-    "empaquetar": "node scripts/empaquetar.js"
+    "empaquetar": "node scripts/empaquetar.js",
+    "tienda": "node scripts/tienda.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
