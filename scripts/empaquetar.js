@@ -25,7 +25,7 @@ const dependencies = Object.fromEntries(Object.entries(pkg.dependencies || {}).f
 const version = TIENDA ? require(path.join(root, 'tienda', 'identidad.json')).version : pkg.version;
 const KEEP_LOCALES = new Set(['es.pak', 'es-419.pak', 'en-US.pak']);
 
-if (!fs.existsSync(path.join(src, 'electron.exe'))) throw new Error('Falta Electron: ejecuta "npm install" primero.');
+if (!fs.existsSync(path.join(src, 'electron.exe'))) throw new Error('Falta Electron: ejecuta "npm install" y "npx install-electron".');
 fs.rmSync(outRoot, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 
